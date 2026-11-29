@@ -1,3 +1,4 @@
+import { APP_STORE_URL, PLAY_URL } from '../lib/stores'
 const FAQS: { q: string; a: string }[] = [
   {
     q: 'How many calories are in nasi lemak?',
@@ -90,10 +91,13 @@ export default function Faq() {
           <h2 className="text-xl font-bold mb-2">Still guessing your calories?</h2>
           <p className="text-emerald-100 text-sm mb-5">Snap a photo. Know your calories. Free to download.</p>
           <a
-            href="https://play.google.com/store/apps/details?id=com.snapcalo.mobile"
+            href={APP_STORE_URL} target="_blank" rel="noopener noreferrer"
             className="inline-block rounded-full bg-white text-emerald-700 font-bold px-6 py-3 text-sm hover:bg-emerald-50 transition"
           >
-            Get SnapCalo Free
+            App Store
+          </a>
+          <a href={PLAY_URL} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-white text-emerald-700 font-bold px-6 py-3 text-sm hover:bg-emerald-50 transition ml-3 mt-3">
+            Google Play
           </a>
         </div>
       </main>

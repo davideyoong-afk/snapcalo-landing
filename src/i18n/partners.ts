@@ -14,7 +14,7 @@ const en = {
   visual: 'EVERYDAY FOOD. EVERYDAY PROGRESS.', group: 'Your gym’s group', demo: 'Illustration',
   board: 'CUMULATIVE CHECK-INS', days: 'days', imageNote: 'App design + illustrative group data',
   stats: ['One invite code. Your community.', 'Members per group in the upcoming Android update.', 'Languages. More people included.'],
-  availability: '100-member groups are planned for the next Android release; the current version allows 50. iOS availability follows App Store approval and the installed app version.',
+  availability: '100-member groups are planned for the next Android release; the current version allows 50. SnapCalo is also available on the App Store; features depend on the installed version.',
   beyond: 'BEYOND THE GYM FLOOR', benefitsTitle: 'Keep the momentum. Beyond the workout.',
   benefitsIntro: 'Members don’t need a different food culture. They need a clearer picture of the food they already love.',
   benefits: [
@@ -46,7 +46,7 @@ export const partnerCopy: Record<Language, Copy> = {
     explore: '聊聊合作', seeHow: '看看如何运作', facts: ['东南亚饮食', '六种语言', '专属健身群组'],
     visual: '日常饮食，也是训练的一部分。', group: '你的健身房群组', demo: '示意', board: '累计打卡榜', days: '天', imageNote: 'App 界面设计稿与群组示意数据',
     stats: ['一个邀请码，连接你的会员。', '新版 Android 计划支持的群组人数。', '六种语言，让更多会员参与。'],
-    availability: '100 人群组将随下一版 Android 发布，当前版本上限为 50 人。iOS 功能以 App Store 审核结果与安装版本为准。',
+    availability: '100 人群组将随下一版 Android 发布，当前版本上限为 50 人。iOS 版现已上架 App Store，功能以安装版本为准。',
     beyond: '训练场之外', benefitsTitle: '把训练的动力，带到餐桌上。', benefitsIntro: '会员不用换一种饮食文化。先了解每天在吃什么，再慢慢建立习惯。',
     benefits: [
       { title: '熟悉的食物，更容易开始', text: '拍下日常餐食，查看热量和宏量营养估算。东南亚食物，是 SnapCalo 的核心。' },
@@ -67,7 +67,7 @@ export const partnerCopy: Record<Language, Copy> = {
     title: 'Latihan mereka ada pelan.', accent: 'Pemakanan pun begitu.', intro: 'Daripada nasi lemak ke sesi latihan seterusnya. Bantu ahli memahami makanan harian dan membina rutin bersama dalam kumpulan SnapCalo gim anda.',
     explore: 'Bincang kerjasama', seeHow: 'Lihat caranya', facts: ['Makanan tempatan', 'Enam bahasa', 'Kumpulan sendiri'], visual: 'MAKANAN HARIAN. KEMAJUAN HARIAN.', group: 'Kumpulan gim anda', demo: 'Ilustrasi', board: 'JUMLAH HARI DAFTAR MASUK', days: 'hari', imageNote: 'Reka bentuk aplikasi + data kumpulan contoh',
     stats: ['Satu kod jemputan untuk komuniti anda.', 'Ahli setiap kumpulan dalam kemas kini Android akan datang.', 'Bahasa untuk lebih ramai ahli.'],
-    availability: 'Kumpulan 100 ahli dirancang untuk keluaran Android seterusnya; versi semasa membenarkan 50 ahli. Ketersediaan iOS bergantung pada kelulusan App Store dan versi aplikasi.',
+    availability: 'Kumpulan 100 ahli dirancang untuk keluaran Android seterusnya; versi semasa membenarkan 50 ahli. Versi iOS kini tersedia di App Store; ciri bergantung pada versi yang dipasang.',
     beyond: 'DI LUAR GIM', benefitsTitle: 'Teruskan semangat selepas latihan.', benefitsIntro: 'Ahli tidak perlu menukar budaya makanan. Mereka perlukan gambaran lebih jelas tentang makanan yang digemari.',
     benefits: [
       { title: 'Makanan biasa. Lebih mudah bermula.', text: 'Ambil gambar hidangan harian untuk anggaran kalori dan makro, dengan tumpuan pada makanan Asia Tenggara.' },
@@ -87,7 +87,7 @@ export const partnerCopy: Record<Language, Copy> = {
     title: 'Latihan mereka punya rencana.', accent: 'Makanan juga perlu.', intro: 'Dari nasi lemak ke latihan berikutnya. Bantu anggota memahami makanan sehari-hari dan membangun kebiasaan bersama dalam grup SnapCalo gym Anda.',
     explore: 'Mari bermitra', seeHow: 'Lihat cara kerjanya', facts: ['Makanan lokal', 'Enam bahasa', 'Grup sendiri'], visual: 'MAKANAN SEHARI-HARI. KEMAJUAN SETIAP HARI.', group: 'Grup gym Anda', demo: 'Ilustrasi', board: 'AKUMULASI HARI CHECK-IN', days: 'hari', imageNote: 'Desain aplikasi + data grup ilustrasi',
     stats: ['Satu kode undangan untuk komunitas Anda.', 'Anggota per grup di pembaruan Android mendatang.', 'Bahasa untuk lebih banyak anggota.'],
-    availability: 'Grup 100 anggota direncanakan untuk rilis Android berikutnya; versi saat ini mendukung 50 anggota. Ketersediaan iOS mengikuti persetujuan App Store dan versi aplikasi.',
+    availability: 'Grup 100 anggota direncanakan untuk rilis Android berikutnya; versi saat ini mendukung 50 anggota. Versi iOS kini tersedia di App Store; fitur bergantung pada versi yang terpasang.',
     beyond: 'DI LUAR GYM', benefitsTitle: 'Jaga semangat setelah latihan.', benefitsIntro: 'Anggota tidak perlu mengganti budaya makan. Mereka perlu memahami makanan yang sudah disukai.',
     benefits: [
       { title: 'Makanan familier. Lebih mudah mulai.', text: 'Foto makanan sehari-hari untuk estimasi kalori dan makro, dengan fokus pada hidangan Asia Tenggara.' },
@@ -107,7 +107,7 @@ export const partnerCopy: Record<Language, Copy> = {
     title: 'การฝึกมีแผนแล้ว', accent: 'ให้การกินมีแผนด้วย', intro: 'จากนาซีเลอมักสู่การฝึกครั้งต่อไป ช่วยให้สมาชิกเข้าใจอาหารประจำวัน และสร้างนิสัยร่วมกันในกลุ่ม SnapCalo ของยิมคุณ',
     explore: 'พูดคุยเรื่องความร่วมมือ', seeHow: 'ดูวิธีใช้งาน', facts: ['เข้าใจอาหารท้องถิ่น', 'หกภาษา', 'กลุ่มของคุณเอง'], visual: 'อาหารทุกวัน ความก้าวหน้าทุกวัน', group: 'กลุ่มยิมของคุณ', demo: 'ภาพตัวอย่าง', board: 'วันเช็กอินสะสม', days: 'วัน', imageNote: 'ภาพออกแบบแอปและข้อมูลกลุ่มตัวอย่าง',
     stats: ['รหัสเชิญเดียวสำหรับชุมชนของคุณ', 'สมาชิกต่อกลุ่มในการอัปเดต Android ครั้งถัดไป', 'ภาษาเพื่อสมาชิกที่หลากหลาย'],
-    availability: 'วางแผนรองรับ 100 คนต่อกลุ่มใน Android รุ่นถัดไป รุ่นปัจจุบันรองรับ 50 คน ส่วน iOS ขึ้นอยู่กับการอนุมัติ App Store และเวอร์ชันแอป',
+    availability: 'วางแผนรองรับ 100 คนต่อกลุ่มใน Android รุ่นถัดไป รุ่นปัจจุบันรองรับ 50 คน ส่วน iOS พร้อมให้ดาวน์โหลดบน App Store แล้ว โดยฟีเจอร์ขึ้นอยู่กับเวอร์ชันที่ติดตั้ง',
     beyond: 'นอกพื้นที่ยิม', benefitsTitle: 'รักษาแรงผลักดันหลังการฝึก', benefitsIntro: 'สมาชิกไม่ต้องเปลี่ยนวัฒนธรรมการกิน เพียงเข้าใจอาหารที่ชอบให้ชัดเจนขึ้น',
     benefits: [
       { title: 'อาหารคุ้นเคย เริ่มต้นง่าย', text: 'ถ่ายภาพอาหารเพื่อประมาณแคลอรีและสารอาหารหลัก โดยเน้นอาหารเอเชียตะวันออกเฉียงใต้' },
@@ -127,7 +127,7 @@ export const partnerCopy: Record<Language, Copy> = {
     title: 'Tập luyện đã có kế hoạch.', accent: 'Ăn uống cũng nên có.', intro: 'Từ nasi lemak đến buổi tập tiếp theo. Giúp hội viên hiểu bữa ăn hằng ngày và xây dựng thói quen cùng nhau trong nhóm SnapCalo của phòng tập.',
     explore: 'Trao đổi hợp tác', seeHow: 'Xem cách hoạt động', facts: ['Hiểu món ăn địa phương', 'Sáu ngôn ngữ', 'Nhóm riêng của bạn'], visual: 'BỮA ĂN MỖI NGÀY. TIẾN BỘ MỖI NGÀY.', group: 'Nhóm phòng tập của bạn', demo: 'Minh họa', board: 'SỐ NGÀY ĐIỂM DANH TÍCH LŨY', days: 'ngày', imageNote: 'Thiết kế ứng dụng + dữ liệu nhóm minh họa',
     stats: ['Một mã mời cho cộng đồng của bạn.', 'Hội viên mỗi nhóm trong bản cập nhật Android sắp tới.', 'Ngôn ngữ để nhiều người cùng tham gia.'],
-    availability: 'Nhóm 100 người dự kiến có trong bản Android tiếp theo; bản hiện tại hỗ trợ 50 người. Tính năng iOS phụ thuộc phê duyệt App Store và phiên bản ứng dụng.',
+    availability: 'Nhóm 100 người dự kiến có trong bản Android tiếp theo; bản hiện tại hỗ trợ 50 người. Bản iOS đã có trên App Store; tính năng tùy thuộc phiên bản được cài đặt.',
     beyond: 'BÊN NGOÀI PHÒNG TẬP', benefitsTitle: 'Giữ động lực sau buổi tập.', benefitsIntro: 'Hội viên không cần thay đổi văn hóa ăn uống. Họ cần hiểu rõ hơn những món mình yêu thích.',
     benefits: [
       { title: 'Món quen thuộc. Dễ bắt đầu.', text: 'Chụp bữa ăn hằng ngày để ước tính calo và chất dinh dưỡng đa lượng, tập trung vào món Đông Nam Á.' },

@@ -6,7 +6,6 @@ import {
   TrendingUp,
   Globe,
   Flame,
-  Smartphone,
   Leaf,
   CheckCircle2,
   Menu,
@@ -20,15 +19,15 @@ import {
   Languages,
   Barcode,
   Bot,
-  Play,
   Globe2,  Gift,
 } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import { languages, type Language } from '../i18n/translations'
 import qrPlay from '../assets/qr-play.svg'
+import qrApple from '../assets/qr-app-store.svg'
+import { APP_STORE_URL, PLAY_URL, deviceStoreUrl } from '../lib/stores'
 import { partnerLabels } from '../i18n/partners'
 
-const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.snapcalo.mobile'
 
 function useScrollReveal() {
   const ref = useRef<HTMLDivElement>(null)
@@ -293,7 +292,7 @@ function MediaShowcase() {
           </div>
           {/* 宣传海报 */}
           <div className="glass-card rounded-3xl overflow-hidden flex flex-col hover:border-emerald-400/30 transition-all duration-300">
-            <img src="/media/hero-food.jpg" alt="SnapCalo poster" className="w-full h-[420px] object-cover" loading="lazy" />
+            <a href="/SnapCalo-A4-download.pdf" target="_blank" rel="noopener noreferrer"><img src="/snapcalo-poster-dual-store.webp" alt="SnapCalo App Store and Google Play download poster" className="w-full h-[420px] object-contain" loading="lazy" /></a>
             <p className="text-center text-sm text-stone-400 py-4">{t.media.posterCaption}</p>
           </div>
           {/* 真实 App 截图 */}
@@ -533,7 +532,7 @@ function QRDownload() {
   const { t } = useI18n()
 
   return (
-    <section id="download" className="py-24" ref={ref}>
+    <section id="download" className="py-24 scroll-mt-20" ref={ref}>
       <div className="max-w-5xl mx-auto px-4">
         <div className={`relative bg-gradient-to-br from-emerald-950 via-[#061410] to-black rounded-3xl p-8 md:p-16 text-white text-center overflow-hidden border border-emerald-400/20 shadow-[0_0_80px_-20px_rgba(52,211,153,0.3)] transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
           <div className="absolute inset-0 bg-grid opacity-40 pointer-events-none" />
@@ -544,40 +543,28 @@ function QRDownload() {
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">{t.download.title}</h2>
             <p className="text-emerald-200/70 text-lg mb-10 max-w-lg mx-auto">{t.download.subtitle}</p>
 
-            <div className="flex flex-col md:flex-row items-center justify-center gap-10">
-              <div className="bg-white rounded-2xl p-5 shadow-xl shadow-emerald-500/10">
-                <a href={PLAY_URL} target="_blank" rel="noopener noreferrer">
-                  <img src={qrPlay} alt="SnapCalo on Google Play — scan QR code" className="w-40 h-40 rounded-xl" />
-                </a>
-                <p className="text-gray-900 text-xs font-medium mt-3">{t.download.scan}</p>
-              </div>
-
-              <div className="flex flex-col gap-4">
-                <a href={PLAY_URL} target="_blank" rel="noopener noreferrer" className="bg-white hover:bg-emerald-50 text-gray-900 px-6 py-3.5 rounded-xl flex items-center gap-3 transition shadow-lg min-w-[240px]">
-                  <Play className="w-7 h-7 text-emerald-600" />
-                  <div className="text-left">
-                    <p className="text-[10px] text-gray-500 leading-none">{t.download.getItOn}</p>
-                    <p className="text-sm font-bold leading-tight">{t.download.googlePlay}</p>
-                  </div>
-                </a>
-                <a href="/engine" className="bg-white/10 hover:bg-white/15 border border-white/20 text-white px-6 py-3.5 rounded-xl flex items-center gap-3 transition min-w-[240px]">
-                  <Globe2 className="w-7 h-7" />
-                  <div className="text-left">
-                    <p className="text-[10px] text-emerald-200/70 leading-none">{t.download.webDemo}</p>
-                    <p className="text-sm font-bold leading-tight">{t.download.webDemoSub}</p>
-                  </div>
-                </a>
-                <div className="flex gap-3">
-                  <div className="flex-1 bg-black/60 border border-white/10 text-white px-4 py-3 rounded-xl flex items-center gap-2.5 opacity-70 cursor-not-allowed min-w-[116px]">
-                    <Smartphone className="w-6 h-6 flex-shrink-0" />
-                    <div className="text-left">
-                      <p className="text-[9px] text-stone-500 leading-none">{t.download.appStore}</p>
-                      <p className="text-xs font-bold leading-tight">{t.download.comingSoon}</p>
-                    </div>
-                  </div>
+            <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+              {[
+                { url: APP_STORE_URL, qr: qrApple, store: t.download.appStore, scan: t.download.scanApple },
+                { url: PLAY_URL, qr: qrPlay, store: t.download.googlePlay, scan: t.download.scan },
+              ].map(({ url, qr, store, scan }) => (
+                <div key={store} className="rounded-2xl border border-white/15 bg-black/30 p-6 flex flex-col items-center">
+                  <h3 className="text-xl font-bold mb-5">{store}</h3>
+                  <a href={url} target="_blank" rel="noopener noreferrer" aria-label={scan} className="bg-white p-4 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300">
+                    <img src={qr} alt={scan} width={176} height={176} className="w-44 h-44" />
+                  </a>
+                  <p className="text-base text-emerald-100 mt-4 mb-5">{scan}</p>
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="w-full bg-white hover:bg-emerald-50 text-gray-900 px-5 py-3.5 rounded-xl transition shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300">
+                    <span className="block text-sm text-gray-600">{t.download.getItOn}</span>
+                    <span className="block text-xl font-bold">{store}</span>
+                  </a>
                 </div>
-              </div>
+              ))}
             </div>
+            <a href="/engine" className="inline-flex items-center gap-3 mt-8 rounded-xl border border-white/20 px-6 py-3 hover:bg-white/10 transition">
+              <Globe2 className="w-6 h-6" aria-hidden="true" />
+              <span className="text-base">{t.download.webDemo} · {t.download.webDemoSub}</span>
+            </a>
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4 md:gap-6 text-sm text-emerald-200/70">
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4" /> {t.download.tag1}</span>
@@ -623,7 +610,7 @@ function Pricing() {
                 </li>
               ))}
             </ul>
-            <button className="w-full py-3 rounded-full border-2 border-white/15 font-semibold text-white hover:bg-white/5 transition">{t.pricing.free.cta}</button>
+            <a href="#download" className="block text-center w-full py-3 rounded-full border-2 border-white/15 font-semibold text-white hover:bg-white/5 transition">{t.pricing.free.cta}</a>
           </div>
 
           <div className={`p-8 rounded-3xl border-2 border-emerald-400/50 bg-emerald-400/[0.06] relative shadow-[0_0_60px_-15px_rgba(52,211,153,0.4)] transition-all duration-700 delay-150 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
@@ -638,7 +625,7 @@ function Pricing() {
                 </li>
               ))}
             </ul>
-            <button className="btn-primary w-full py-3 rounded-full bg-emerald-500 text-emerald-950 font-bold hover:bg-emerald-400 transition shadow-[0_0_30px_-8px_rgba(52,211,153,0.6)]">{t.pricing.pro.cta}</button>
+            <a href="#download" className="btn-primary block text-center w-full py-3 rounded-full bg-emerald-500 text-emerald-950 font-bold hover:bg-emerald-400 transition shadow-[0_0_30px_-8px_rgba(52,211,153,0.6)]">{t.pricing.pro.cta}</a>
           </div>
         </div>
         <p className={`mt-8 text-center text-sm text-emerald-300/80 transition-all duration-700 delay-300 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>{t.pricing.trialNote}</p>
@@ -788,6 +775,8 @@ function Footer() {
               <li><a href="#accuracy" className="hover:text-emerald-400 transition">{t.nav.accuracy}</a></li>
               <li><a href="#foods" className="hover:text-emerald-400 transition">{t.nav.foods}</a></li>
               <li><a href="#download" className="hover:text-emerald-400 transition">{t.nav.tryFree}</a></li>
+              <li><a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition">{t.download.appStore}</a></li>
+              <li><a href={PLAY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition">{t.download.googlePlay}</a></li>
             </ul>
           </div>
           <div>
@@ -818,11 +807,16 @@ function Footer() {
 }
 
 export default function Home() {
-  // Keep the production QR flow: Android ?dl=1 opens Google Play; iOS stays here.
+  // Existing printed ?dl QR links now work for both Android and iOS.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search)
-    if (!q.has('dl')) return
-    if (/android/i.test(navigator.userAgent)) window.location.replace(PLAY_URL)
+    if (!q.has('dl')) {
+      if (window.location.hash === '#download') document.getElementById('download')?.scrollIntoView()
+      return
+    }
+    const store = deviceStoreUrl(navigator.userAgent, navigator.platform, navigator.maxTouchPoints)
+    if (store) window.location.replace(store)
+    else document.getElementById('download')?.scrollIntoView()
   }, [])
   return (
     <div className="min-h-screen bg-[#04090c] text-white">

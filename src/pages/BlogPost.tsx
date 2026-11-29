@@ -117,12 +117,12 @@ export default function BlogPost() {
           <p className="text-sm text-stone-400 mb-6 max-w-md mx-auto">
             {ui.ctaSub}
           </p>
-          <Link
-            to="/"
+          <a
+            href={`/?lang=${lang}#download`}
             className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-sm px-6 py-3 rounded-full transition"
           >
             {ui.ctaBtn}
-          </Link>
+          </a>
         </div>
       </main>
 

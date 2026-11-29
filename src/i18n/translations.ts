@@ -9,7 +9,7 @@ export interface SiteTranslations {
   foods: { title: string; subtitle: string }
   testimonials: { title: string; items: { quote: string; name: string; location: string }[] }
   faq: { title: string; items: { q: string; a: string }[] }
-  download: { title: string; subtitle: string; scan: string; apk: string; apkSub: string; webDemo: string; webDemoSub: string; appStore: string; googlePlay: string; getItOn: string; comingSoon: string; tag1: string; tag2: string; tag3: string; whatsNew: string }
+  download: { title: string; subtitle: string; scan: string; scanApple: string; apk: string; apkSub: string; webDemo: string; webDemoSub: string; appStore: string; googlePlay: string; getItOn: string; tag1: string; tag2: string; tag3: string; whatsNew: string }
   pricing: { title: string; subtitle: string; trialNote: string; free: { name: string; desc: string; price: string; period: string; features: string[]; missing: string[]; cta: string }; pro: { name: string; desc: string; price: string; period: string; badge: string; features: string[]; cta: string } }
   cta: { title: string; subtitle: string; ctaPrimary: string; ctaSecondary: string }
   refer: { title: string; subtitle: string; baseTitle: string; baseWhen: string; baseYou: string; baseFriend: string; rulesTitle: string; rules: string[]; cta: string }
@@ -41,7 +41,7 @@ export const translations: Record<Language, SiteTranslations> = {
     "hero": {
       "badge": "AI-Powered for Southeast Asia",
       "trial": "Try Pro free for 14 days — no card needed",
-      "launchTitle": "🎉 SnapCalo for Android is officially live!",
+      "launchTitle": "🎉 SnapCalo is now live on iPhone and Android!",
       "launchSub": "AI nutrition coach · Snap your meal, know your calories",
       "launchTrial": "✅ Sign up now: get a 14-day Pro free trial instantly",
       "launchGift": "🎁 Launch perk: first 100 users get 3 months of Pro FREE — like & share our TikTok video to claim your code — first come, first served",
@@ -204,20 +204,20 @@ export const translations: Record<Language, SiteTranslations> = {
     },
     "download": {
       "title": "Download SnapCalo Today",
-      "subtitle": "Now live on Google Play! Scan the QR code or tap below to download. iOS version coming soon.",
+      "subtitle": "Now available on the App Store and Google Play. Scan the QR code for your phone or tap a store below to download.",
       "scan": "Scan for Google Play",
+      "scanApple": "Scan for the App Store",
       "apk": "Android Beta",
       "apkSub": "Download APK",
       "webDemo": "Web Demo",
       "webDemoSub": "Try in your browser",
       "appStore": "App Store",
       "googlePlay": "Google Play",
-      "comingSoon": "Coming soon",
       "getItOn": "GET IT ON",
       "tag1": "Free to download",
       "tag2": "No credit card required",
       "tag3": "Cancel anytime",
-      "whatsNew": "🎉 Now live on Google Play! New: invite friends — when a friend subscribes to Pro, you get 1 month of Pro free"
+      "whatsNew": "🎉 SnapCalo is now available for iPhone and Android."
     },
     "pricing": {
       "title": "Simple Pricing",
@@ -310,7 +310,7 @@ export const translations: Record<Language, SiteTranslations> = {
     "hero": {
       "badge": "Dikuasakan AI untuk Asia Tenggara",
       "trial": "Cuba Pro percuma 14 hari — tiada kad diperlukan",
-      "launchTitle": "🎉 SnapCalo untuk Android kini rasmi dilancarkan!",
+      "launchTitle": "🎉 SnapCalo kini tersedia untuk iPhone dan Android!",
       "launchSub": "Pengurusan nutrisi AI · Snap hidangan, terus tahu kalori",
       "launchTrial": "✅ Daftar sekarang: percubaan Pro 14 hari percuma serta-merta",
       "launchGift": "🎁 Hadiah pelancaran: 100 pengguna pertama dapat 3 bulan Pro PERCUMA — like & kongsi video TikTok kami untuk tuntut kod — siapa cepat dia dapat",
@@ -473,20 +473,20 @@ export const translations: Record<Language, SiteTranslations> = {
     },
     "download": {
       "title": "Muat Turun SnapCalo Hari Ini",
-      "subtitle": "Kini di Google Play! Imbas kod QR atau tekan di bawah untuk muat turun. Versi iOS akan datang.",
+      "subtitle": "Kini tersedia di App Store dan Google Play. Imbas kod QR untuk telefon anda atau tekan kedai di bawah untuk muat turun.",
       "scan": "Imbas untuk Google Play",
+      "scanApple": "Imbas untuk App Store",
       "apk": "Android Beta",
       "apkSub": "Muat Turun APK",
       "webDemo": "Demo Web",
       "webDemoSub": "Cuba di pelayar anda",
       "appStore": "App Store",
       "googlePlay": "Google Play",
-      "comingSoon": "Akan datang",
       "getItOn": "DAPATKAN DI",
       "tag1": "Percuma dimuat turun",
       "tag2": "Tiada kad kredit diperlukan",
       "tag3": "Batal bila-bila masa",
-      "whatsNew": "🎉 Kini di Google Play! Baru: jemput rakan — apabila rakan melanggan Pro, anda dapat 1 bulan Pro percuma"
+      "whatsNew": "🎉 SnapCalo kini tersedia untuk iPhone dan Android."
     },
     "pricing": {
       "title": "Harga Mudah",
@@ -579,7 +579,7 @@ export const translations: Record<Language, SiteTranslations> = {
     "hero": {
       "badge": "Didukung AI untuk Asia Tenggara",
       "trial": "Coba Pro gratis 14 hari — tanpa kartu",
-      "launchTitle": "🎉 SnapCalo untuk Android resmi diluncurkan!",
+      "launchTitle": "🎉 SnapCalo kini tersedia untuk iPhone dan Android!",
       "launchSub": "Manajemen nutrisi AI · Foto makananmu, langsung tahu kalorinya",
       "launchTrial": "✅ Daftar sekarang: langsung dapat uji coba Pro 14 hari gratis",
       "launchGift": "🎁 Hadiah peluncuran: 100 pengguna pertama dapat 3 bulan Pro GRATIS — like & bagikan video TikTok kami untuk klaim kode — siapa cepat dia dapat",
@@ -742,20 +742,20 @@ export const translations: Record<Language, SiteTranslations> = {
     },
     "download": {
       "title": "Unduh SnapCalo Hari Ini",
-      "subtitle": "Sekarang tersedia di Google Play! Pindai kode QR atau ketuk di bawah untuk mengunduh. Versi iOS segera hadir.",
+      "subtitle": "Kini tersedia di App Store dan Google Play. Pindai kode QR untuk ponselmu atau ketuk toko di bawah untuk mengunduh.",
       "scan": "Pindai untuk Google Play",
+      "scanApple": "Pindai untuk App Store",
       "apk": "Android Beta",
       "apkSub": "Unduh APK",
       "webDemo": "Demo Web",
       "webDemoSub": "Coba di browser-mu",
       "appStore": "App Store",
       "googlePlay": "Google Play",
-      "comingSoon": "Segera hadir",
       "getItOn": "DAPATKAN DI",
       "tag1": "Gratis diunduh",
       "tag2": "Tanpa kartu kredit",
       "tag3": "Batalkan kapan saja",
-      "whatsNew": "🎉 Sekarang di Google Play! Baru: undang teman — saat teman berlangganan Pro, kamu dapat 1 bulan Pro gratis"
+      "whatsNew": "🎉 SnapCalo kini tersedia untuk iPhone dan Android."
     },
     "pricing": {
       "title": "Harga Sederhana",
@@ -848,7 +848,7 @@ export const translations: Record<Language, SiteTranslations> = {
     "hero": {
       "badge": "AI dành cho Đông Nam Á",
       "trial": "Dùng thử Pro 14 ngày miễn phí — không cần thẻ",
-      "launchTitle": "🎉 SnapCalo cho Android chính thức ra mắt!",
+      "launchTitle": "🎉 SnapCalo đã có trên iPhone và Android!",
       "launchSub": "Quản lý dinh dưỡng AI · Chụp món ăn, biết ngay calo",
       "launchTrial": "✅ Đăng ký ngay: nhận 14 ngày dùng thử Pro miễn phí",
       "launchGift": "🎁 Quà ra mắt: 100 người đầu tiên nhận 3 tháng Pro MIỄN PHÍ — like & chia sẻ video TikTok của chúng tôi để nhận mã — ai nhanh người đó được",
@@ -1011,20 +1011,20 @@ export const translations: Record<Language, SiteTranslations> = {
     },
     "download": {
       "title": "Tải SnapCalo ngay hôm nay",
-      "subtitle": "Đã có trên Google Play! Quét mã QR hoặc bấm bên dưới để tải về. Phiên bản iOS sắp ra mắt.",
+      "subtitle": "Đã có trên App Store và Google Play. Quét mã QR cho điện thoại của bạn hoặc bấm vào cửa hàng bên dưới để tải về.",
       "scan": "Quét để mở Google Play",
+      "scanApple": "Quét để mở App Store",
       "apk": "Android Beta",
       "apkSub": "Tải APK",
       "webDemo": "Bản demo Web",
       "webDemoSub": "Dùng thử trên trình duyệt",
       "appStore": "App Store",
       "googlePlay": "Google Play",
-      "comingSoon": "Sắp ra mắt",
       "getItOn": "TẢI TRÊN",
       "tag1": "Tải miễn phí",
       "tag2": "Không cần thẻ tín dụng",
       "tag3": "Hủy bất cứ lúc nào",
-      "whatsNew": "🎉 Đã lên Google Play! Mới: mời bạn bè — khi bạn bè đăng ký Pro, bạn nhận 1 tháng Pro miễn phí"
+      "whatsNew": "🎉 SnapCalo hiện có cho iPhone và Android."
     },
     "pricing": {
       "title": "Giá đơn giản",
@@ -1117,7 +1117,7 @@ export const translations: Record<Language, SiteTranslations> = {
     "hero": {
       "badge": "ขับเคลื่อนด้วย AI สำหรับเอเชียตะวันออกเฉียงใต้",
       "trial": "ทดลอง Pro ฟรี 14 วัน — ไม่ต้องใช้บัตร",
-      "launchTitle": "🎉 SnapCalo เวอร์ชัน Android เปิดตัวอย่างเป็นทางการแล้ว!",
+      "launchTitle": "🎉 SnapCalo พร้อมให้ดาวน์โหลดบน iPhone และ Android แล้ว!",
       "launchSub": "จัดการโภชนาการด้วย AI · ถ่ายมื้ออาหาร รู้แคลอรีทันที",
       "launchTrial": "✅ สมัครตอนนี้: รับทดลอง Pro ฟรี 14 วันทันที",
       "launchGift": "🎁 ของขวัญเปิดตัว: 100 คนแรกรับ Pro ฟรี 3 เดือน — กดไลก์+แชร์วิดีโอ TikTok ของเราเพื่อรับโค้ด — มาก่อนได้ก่อน",
@@ -1280,20 +1280,20 @@ export const translations: Record<Language, SiteTranslations> = {
     },
     "download": {
       "title": "ดาวน์โหลด SnapCalo วันนี้",
-      "subtitle": "วางจำหน่ายบน Google Play แล้ว! สแกน QR โค้ดหรือแตะด้านล่างเพื่อดาวน์โหลด เวอร์ชัน iOS เร็วๆ นี้",
+      "subtitle": "ดาวน์โหลดได้แล้วบน App Store และ Google Play สแกน QR โค้ดสำหรับโทรศัพท์ของคุณหรือแตะร้านค้าด้านล่างเพื่อดาวน์โหลด",
       "scan": "สแกนเพื่อเปิด Google Play",
+      "scanApple": "สแกนเพื่อเปิด App Store",
       "apk": "Android Beta",
       "apkSub": "ดาวน์โหลด APK",
       "webDemo": "เดโมเว็บ",
       "webDemoSub": "ลองใช้ในเบราว์เซอร์",
       "appStore": "App Store",
       "googlePlay": "Google Play",
-      "comingSoon": "เร็วๆ นี้",
       "getItOn": "ดาวน์โหลดบน",
       "tag1": "ดาวน์โหลดฟรี",
       "tag2": "ไม่ต้องใช้บัตรเครดิต",
       "tag3": "ยกเลิกได้ตลอดเวลา",
-      "whatsNew": "🎉 วางจำหน่ายบน Google Play แล้ว! ใหม่: ชวนเพื่อน — เมื่อเพื่อนสมัคร Pro คุณรับ Pro ฟรี 1 เดือน"
+      "whatsNew": "🎉 SnapCalo พร้อมให้ดาวน์โหลดบน iPhone และ Android แล้ว"
     },
     "pricing": {
       "title": "ราคาง่ายๆ",
@@ -1386,7 +1386,7 @@ export const translations: Record<Language, SiteTranslations> = {
     "hero": {
       "badge": "专为东南亚打造的 AI",
       "trial": "免费试用 Pro 14 天 —— 无需绑卡",
-      "launchTitle": "🎉 SnapCalo 安卓版正式上线啦！",
+      "launchTitle": "🎉 SnapCalo 的 iPhone 和 Android 版正式上线啦！",
       "launchSub": "AI 智能营养管理 · 拍照就知道吃什么",
       "launchTrial": "✅ 新用户注册：直接送 14 天免费专业版（Pro）试用",
       "launchGift": "🎁 上线福利：前 100 名送 3 个月免费 Pro！到 TikTok 点赞+分享我们的视频 → 领取兑换码（数量有限，先到先得）",
@@ -1549,20 +1549,20 @@ export const translations: Record<Language, SiteTranslations> = {
     },
     "download": {
       "title": "立即下载 SnapCalo",
-      "subtitle": "正式上线 Google Play！扫描二维码或点击下方按钮立即下载。iOS 版即将推出。",
+      "subtitle": "现已上架 App Store 和 Google Play！扫描对应手机的二维码，或点击下方商店按钮下载。",
       "scan": "扫码打开 Google Play",
+      "scanApple": "扫码打开 App Store",
       "apk": "Android 测试版",
       "apkSub": "直接下载 APK",
       "webDemo": "网页版 Demo",
       "webDemoSub": "免安装，浏览器直接试",
       "appStore": "App Store",
       "googlePlay": "Google Play",
-      "comingSoon": "敬请期待",
       "getItOn": "立即前往",
       "tag1": "免费下载",
       "tag2": "无需信用卡",
       "tag3": "随时取消",
-      "whatsNew": "🎉 正式上线 Google Play！新功能：邀请好友——好友付费订阅 Pro，你就得 1 个月 Pro 免费"
+      "whatsNew": "🎉 SnapCalo 的 iPhone 和 Android 版本均已上线。"
     },
     "pricing": {
       "title": "简单定价",
