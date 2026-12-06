@@ -26,7 +26,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is SnapCalo free?',
-    a: 'Yes. The free plan includes 3 AI photo scans per day and 3 days of history. SnapCalo Pro (US$4.99/month) unlocks unlimited scans, 60-day history and the AI coach. New users get 14 days of Pro free.',
+    a: 'Yes. The free plan includes 3 AI photo scans per day and 3 days of history. SnapCalo Pro (US$3.99/month) unlocks unlimited scans, 60-day history and the AI coach. New users get 14 days of Pro free.',
   },
   {
     q: 'Which languages does SnapCalo support?',
