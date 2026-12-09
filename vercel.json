@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/blog/nasi-campur-chap-fan-calorie-logging",
+      "destination": "/prerender/blog/nasi-campur-chap-fan-calorie-logging.html"
+    },
+    {
+      "source": "/blog/how-to-read-protein-food-labels",
+      "destination": "/prerender/blog/how-to-read-protein-food-labels.html"
+    },
+    {
+      "source": "/blog/track-shared-meals-zi-char",
+      "destination": "/prerender/blog/track-shared-meals-zi-char.html"
+    },
+    {
       "source": "/",
       "destination": "/prerender/home.html"
     },

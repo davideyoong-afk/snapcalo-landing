@@ -1,7 +1,9 @@
+import { weeklyTranslations } from './weekly-translations'
 import type { PostTranslation } from './posts-ms'
 
 /** 印尼文翻译 */
 export const id: Record<string, PostTranslation> = {
+  ...weeklyTranslations.id,
   'nasi-lemak-calories': {
     title: 'Kalori Nasi Lemak: Apa yang Sebenarnya Ada di Sarapan Favorit Malaysia?',
     excerpt: 'Sepiring nasi lemak bisa berkisar 400 hingga lebih dari 800 kcal tergantung lauknya. Berikut rincian komponen per komponen — dan cara menikmatinya tanpa menghabiskan anggaran harian Anda.',

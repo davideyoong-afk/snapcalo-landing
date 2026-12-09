@@ -1,7 +1,9 @@
+import { weeklyTranslations } from './weekly-translations'
 import type { PostTranslation } from './posts-ms'
 
 /** 越南文翻译 */
 export const vi: Record<string, PostTranslation> = {
+  ...weeklyTranslations.vi,
   'nasi-lemak-calories': {
     title: 'Calo trong Nasi Lemak: Thực sự có gì trong món ăn sáng được yêu thích nhất Malaysia?',
     excerpt: 'Một đĩa nasi lemak có thể từ 400 đến hơn 800 kcal tùy vào món kèm. Đây là phân tích từng thành phần — và cách thưởng thức mà không phá vỡ ngân sách calo hàng ngày của bạn.',

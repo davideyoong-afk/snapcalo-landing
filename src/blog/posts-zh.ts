@@ -1,7 +1,9 @@
+import { weeklyZh } from './weekly-zh'
 import type { PostTranslation } from './posts-ms'
 
 /** 华文翻译 */
 export const zh: Record<string, PostTranslation> = {
+  ...weeklyZh,
   'nasi-lemak-calories': {
     title: '椰浆饭卡路里：马来西亚国民早餐里到底有什么？',
     excerpt: '一盘椰浆饭从 400 到 800+ 大卡不等，取决于你加了什么料。这里是逐成分拆解——以及如何在不爆表的情况下享受它。',

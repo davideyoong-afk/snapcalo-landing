@@ -1,3 +1,4 @@
+import { weeklyPosts } from './weekly-posts'
 export type Block =
   | { type: 'p'; text: string }
   | { type: 'h2'; text: string }
@@ -18,6 +19,7 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  ...weeklyPosts,
   {
     slug: 'kopitiam-drinks-calories',
     title: "Teh Tarik, Kopi O & Milo Dinosaur Calories: The Kopitiam Drinks Quietly Making Us Fat",

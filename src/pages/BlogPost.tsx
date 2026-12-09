@@ -5,14 +5,19 @@ import { getPost, type Block } from '../blog/posts'
 import { localizePost, blogUI } from '../blog/i18n'
 import { useI18n } from '../i18n/I18nContext'
 
-// minimal **bold** inline renderer
+// Render editorial emphasis and source links without injecting HTML.
 function renderText(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g)
-  return parts.map((part, i) =>
-    part.startsWith('**') && part.endsWith('**')
-      ? <strong key={i} className="text-white font-semibold">{part.slice(2, -2)}</strong>
-      : part
-  )
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g)
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={i} className="text-white font-semibold">{part.slice(2, -2)}</strong>
+    }
+    const link = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/)
+    if (link) {
+      return <a key={i} href={link[2]} className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">{link[1]}</a>
+    }
+    return part
+  })
 }
 
 function BlockView({ block }: { block: Block }) {

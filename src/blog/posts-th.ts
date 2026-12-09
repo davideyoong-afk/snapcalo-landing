@@ -1,7 +1,9 @@
+import { weeklyTranslations } from './weekly-translations'
 import type { PostTranslation } from './posts-ms'
 
 /** 泰文翻译 */
 export const th: Record<string, PostTranslation> = {
+  ...weeklyTranslations.th,
   'nasi-lemak-calories': {
     title: 'แคลอรี่นาซิเลอมัก: อะไรอยู่ในมื้อเช้ายอดนิยมของมาเลเซียจริงๆ?',
     excerpt: 'นาซิเลอมักหนึ่งจานอาจมีตั้งแต่ 400 ถึงกว่า 800 กิโลแคลอรี่ ขึ้นกับเครื่องเคียง นี่คือการแจกแจงทีละส่วนประกอบ — และวิธีเพลิดเพลินโดยไม่ทำลายงบแคลอรี่ประจำวันของคุณ',

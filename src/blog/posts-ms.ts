@@ -1,3 +1,4 @@
+import { weeklyTranslations } from './weekly-translations'
 import type { Block } from './posts'
 
 export interface PostTranslation {
@@ -9,6 +10,7 @@ export interface PostTranslation {
 
 /** 马来文翻译 */
 export const ms: Record<string, PostTranslation> = {
+  ...weeklyTranslations.ms,
   'nasi-lemak-calories': {
     title: 'Kalori Nasi Lemak: Apa Yang Sebenarnya Dalam Sarapan Kegemaran Malaysia?',
     excerpt: 'Sepinggan nasi lemak boleh mencecah 400 hingga lebih 800 kcal bergantung pada lauknya. Ini pecahan komponen demi komponen — dan cara menikmatinya tanpa membazirkan bajet harian anda.',
