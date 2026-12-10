@@ -1,6 +1,8 @@
+import { chickenRiceZh } from './chicken-rice-post'
 import type { PostTranslation } from './posts-ms'
 
 export const weeklyZh: Record<string, PostTranslation> = {
+  'chicken-rice-calories-portion-guide': chickenRiceZh,
   "nasi-campur-chap-fan-calorie-logging": {
     "title": "杂饭和经济饭卡路里记录指南",
     "excerpt": "每次点杂饭，饭量、配菜和酱汁都可能不同。用这份实用清单记录午餐，检查拍照估算结果，把今天实际吃下的东西记清楚。",

@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/blog/chicken-rice-calories-portion-guide",
+      "destination": "/prerender/blog/chicken-rice-calories-portion-guide.html"
+    },
+    {
       "source": "/blog/nasi-campur-chap-fan-calorie-logging",
       "destination": "/prerender/blog/nasi-campur-chap-fan-calorie-logging.html"
     },

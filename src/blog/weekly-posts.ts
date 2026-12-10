@@ -1,6 +1,8 @@
+import { chickenRicePost } from './chicken-rice-post'
 import type { Post } from './posts'
 
 export const weeklyPosts: Post[] = [
+  chickenRicePost,
   {
     "slug": "track-shared-meals-zi-char",
     "title": "How to Track Calories at a Shared Zi Char Dinner",

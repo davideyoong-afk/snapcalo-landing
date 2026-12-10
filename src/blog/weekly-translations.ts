@@ -1,3 +1,4 @@
+import { chickenRiceTranslations } from './chicken-rice-translations'
 import type { PostTranslation } from './posts-ms'
 
 type Section = [string, ...string[]]
@@ -23,6 +24,7 @@ const sources = {
 
 export const weeklyTranslations: Record<'ms' | 'id' | 'th' | 'vi', Record<string, PostTranslation>> = {
   ms: {
+    'chicken-rice-calories-portion-guide': chickenRiceTranslations.ms,
     [rice]: article('Panduan Merekod Kalori Nasi Campur dan Chap Fan', 'Catat nasi, lauk, kuah dan minuman berdasarkan hidangan yang anda makan. Setiap pinggan boleh berbeza.', 'Panduan Makanan', [
       ['Mulakan dengan kuantiti nasi', 'Perhatikan nasi sebelum ditutup lauk: sedikit, biasa atau lebih banyak? Jangan terus menggunakan anggaran makan tengah hari semalam. Jika menimbang sendiri, padankan berat nasi masak dengan entri nasi masak; beras mentah dan nasi masak tidak mempunyai berat yang setara kerana air diserap semasa memasak.'],
       ['Semak lauk satu demi satu', 'Contohnya, catat nasi putih, ayam kari, kubis goreng, tauhu kukus dan kuah kari secara berasingan ketika menyemak hidangan. Ini senarai semak, bukan resipi atau jumlah kalori tetap. Potongan ayam, minyak dan saiz senduk berbeza mengikut gerai. Ingat sayur yang terlindung dan makanan yang tidak dihabiskan.'],
@@ -47,6 +49,7 @@ export const weeklyTranslations: Record<'ms' | 'id' | 'th' | 'vi', Record<string
     ]),
   },
   id: {
+    'chicken-rice-calories-portion-guide': chickenRiceTranslations.id,
     [rice]: article('Panduan Mencatat Kalori Nasi Campur dan Chap Fan', 'Tinjau nasi, lauk, kuah dan minuman sesuai porsi yang dimakan. Isi setiap piring dapat berbeda.', 'Panduan Makanan', [
       ['Mulai dari porsi nasi', 'Lihat nasi sebelum tertutup lauk: sedikit, biasa, atau lebih banyak? Jangan otomatis memakai perkiraan makan siang kemarin. Jika menimbang, cocokkan nasi matang dengan data nasi matang. Beras mentah dan nasi matang tidak setara berdasarkan berat karena proses memasak menambahkan air.'],
       ['Periksa lauk satu per satu', 'Contoh daftar: nasi putih, ayam kari, tumis kol, tahu kukus dan kuah kari. Ini daftar pemeriksaan, bukan resep atau jumlah kalori standar. Potongan ayam, minyak dan ukuran sendok berbeda antarpenjual. Ingat sayur yang tertutup lauk dan makanan yang tersisa.'],
@@ -71,6 +74,7 @@ export const weeklyTranslations: Record<'ms' | 'id' | 'th' | 'vi', Record<string
     ]),
   },
   vi: {
+    'chicken-rice-calories-portion-guide': chickenRiceTranslations.vi,
     [rice]: article('Cách Ghi Lại Calo Khi Ăn Nasi Campur Và Cơm Thập Cẩm', 'Kiểm tra cơm, món ăn kèm, nước xốt và đồ uống theo phần thực sự đã ăn. Mỗi đĩa có thể khác nhau.', 'Cẩm Nang Món Ăn', [
       ['Bắt đầu từ lượng cơm', 'Nhìn lượng cơm trước khi các món ăn che khuất: ít, bình thường hay nhiều hơn? Đừng tự động dùng lại ước tính bữa trưa hôm qua. Khi tự cân, đối chiếu cơm chín với dữ liệu cơm chín; khối lượng gạo sống và cơm chín không tương đương vì cơm hấp thụ nước khi nấu.'],
       ['Kiểm tra từng món ăn kèm', 'Ví dụ: cơm trắng, gà cà ri, bắp cải xào, đậu phụ hấp và nước cà ri. Đây là danh sách kiểm tra, không phải công thức hay tổng calo cố định. Phần thịt gà, lượng dầu và muỗng cơm có thể khác giữa các quán. Nhớ cả rau bị che khuất và thức ăn còn thừa.'],
@@ -95,6 +99,7 @@ export const weeklyTranslations: Record<'ms' | 'id' | 'th' | 'vi', Record<string
     ]),
   },
   th: {
+    'chicken-rice-calories-portion-guide': chickenRiceTranslations.th,
     [rice]: article('วิธีบันทึกแคลอรีนาซีจัมปูร์และข้าวราดกับข้าว', 'ตรวจข้าว กับข้าว น้ำราด และเครื่องดื่มตามที่กินจริง เพราะแต่ละจานอาจต่างกัน', 'คู่มืออาหาร', [
       ['เริ่มจากปริมาณข้าว', 'ดูข้าวก่อนถูกกับข้าวปิดทับว่าเป็นข้าวน้อย ปกติ หรือมาก อย่าใช้ค่าของมื้อเมื่อวานโดยอัตโนมัติ หากชั่งเอง ให้เทียบข้าวสุกกับข้อมูลข้าวสุก น้ำหนักข้าวสารกับข้าวสุกใช้แทนกันไม่ได้ เพราะข้าวดูดน้ำระหว่างหุง'],
       ['ตรวจทีละอย่าง', 'ตัวอย่างรายการคือ ข้าวขาว ไก่แกงกะหรี่ กะหล่ำปลีผัด เต้าหู้นึ่ง และน้ำแกง นี่เป็นรายการตรวจ ไม่ใช่สูตรหรือแคลอรีตายตัว ชิ้นไก่ น้ำมัน และขนาดทัพพีอาจต่างกันในแต่ละร้าน อย่าลืมผักที่ซ่อนอยู่และอาหารที่กินไม่หมด'],
