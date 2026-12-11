@@ -28,7 +28,7 @@ export const posts: Post[] = [
     readMinutes: 4,
     tag: 'Food Guide',
     emoji: '☕',
-    image: '/blog/banner-kopitiam-drinks.jpg',
+    image: '/blog/photo-kopitiam-drinks.jpg',
     blocks: [
       { type: 'p', text: "Ever heard someone say \"I barely eat anything, but I keep gaining weight\"? Very often the answer is not on the plate — it's in the glass. Drinks don't feel like food, but two teh tarik a day quietly adds up to about **1 kg of extra weight every month**. Let's look at the real numbers." },
       { type: 'h2', text: 'Kopitiam drinks, ranked by calories' },
@@ -71,7 +71,7 @@ export const posts: Post[] = [
     readMinutes: 4,
     tag: 'Food Guide',
     emoji: '🍚',
-    image: '/blog/banner-nasi-lemak.jpg',
+    image: '/blog/photo-nasi-lemak.jpg',
     blocks: [
       { type: 'p', text: "Nasi lemak is Malaysia on a plate: fragrant coconut rice, spicy sambal, crunchy anchovies, peanuts, cucumber and egg. It is also famously hard to count — because nobody assembles it the same way twice. Let's break it down." },
       { type: 'h2', text: 'Calorie breakdown, component by component' },
@@ -110,7 +110,7 @@ export const posts: Post[] = [
     readMinutes: 5,
     tag: 'Rankings',
     emoji: '🏆',
-    image: '/blog/banner-sea-ranked.jpg',
+    image: '/blog/photo-sea-ranked.jpg',
     blocks: [
       { type: 'p', text: 'Ever wondered how your favourite hawker dishes stack up? We ranked 10 of Southeast Asia\'s most loved dishes by estimated calories per typical serving. Numbers are approximations — every stall has its own hand — but the pattern is clear.' },
       { type: 'table', head: ['Dish', 'Country', 'Typical serving', 'Est. calories'], rows: [
@@ -145,7 +145,7 @@ export const posts: Post[] = [
     readMinutes: 4,
     tag: 'Healthy Eating',
     emoji: '🍽️',
-    image: '/blog/banner-suku-suku.jpg',
+    image: '/blog/photo-suku-suku.jpg',
     blocks: [
       { type: 'p', text: '**Suku Suku Separuh** (literally "quarter quarter half") is the Malaysian Ministry of Health\'s official healthy-plate guide. No apps, no counting, no weighing — just look at your plate and divide it.' },
       { type: 'h2', text: 'The rule, in one breath' },
@@ -175,7 +175,7 @@ export const posts: Post[] = [
     readMinutes: 4,
     tag: 'Technology',
     emoji: '📸',
-    image: '/blog/banner-ai-tracking.jpg',
+    image: '/blog/photo-ai-tracking.jpg',
     blocks: [
       { type: 'p', text: 'Traditional calorie apps ask you to search a database, pick an entry, guess the grams, and repeat for every item on the plate. Most people quit within two weeks. Photo-based tracking flips the work: you take one picture, and the machine does the tedious part. Here is what happens in the few seconds after you press the shutter.' },
       { type: 'h2', text: 'Step 1: Dish recognition' },
@@ -205,7 +205,7 @@ export const posts: Post[] = [
     readMinutes: 5,
     tag: 'Weight Loss',
     emoji: '🎯',
-    image: '/blog/banner-hawker.jpg',
+    image: '/blog/photo-hawker.jpg',
     blocks: [
       { type: 'p', text: 'Here is the uncomfortable truth about dieting in Southeast Asia: most plans are designed for people who eat grilled chicken and broccoli. They ask you to abandon char kway teow, skip mamak sessions and survive on misery. That is why they fail. The good news: weight loss is **math, not magic** — and the math works just fine with hawker food.' },
       { type: 'h2', text: 'The one number that matters' },
@@ -238,7 +238,7 @@ export const posts: Post[] = [
     readMinutes: 5,
     tag: 'Viral Food',
     emoji: '🔥',
-    image: '/blog/banner-viral-tiktok.jpg',
+    image: '/blog/photo-viral-food.jpg',
     blocks: [
       { type: 'p', text: 'TikTok decides what Malaysia eats next. Every few weeks a new food takes over your FYP — kunafa chocolate, cheesy banana fritters, monster corndogs — and suddenly every stall sells it. We scanned the 10 biggest viral hits with **SnapCalo\'s AI** to answer the question nobody asks before joining the queue: **how many calories is this actually?**' },
       { type: 'h2', text: 'The leaderboard: 10 viral foods, ranked by calories' },
@@ -277,7 +277,7 @@ export const posts: Post[] = [
     readMinutes: 6,
     tag: 'Weight Loss',
     emoji: '⚖️',
-    image: '/blog/banner-daily-calories.jpg',
+    image: '/blog/photo-daily-calories.jpg',
     blocks: [
       { type: 'p', text: 'Want the short answer first? For most Malaysians trying to lose weight: **eat about 300–500 kcal less than your body burns each day**, which lands most women around **1,400–1,600 kcal** and most men around **1,700–2,000 kcal**. That pace loses roughly **0.5 kg per week**. Now the slightly longer answer, so you can calculate your own number.' },
       { type: 'h2', text: 'The 7,700 kcal rule (the only math you need)' },

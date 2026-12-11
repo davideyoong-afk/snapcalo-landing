@@ -4,6 +4,7 @@ import { ArrowLeft, Clock, Camera } from 'lucide-react'
 import { getPost, type Block } from '../blog/posts'
 import { localizePost, blogUI } from '../blog/i18n'
 import { useI18n } from '../i18n/I18nContext'
+import { photoCredits } from '../blog/photo-credits'
 
 // Render editorial emphasis and source links without injecting HTML.
 function renderText(text: string) {
@@ -69,6 +70,9 @@ export default function BlogPost() {
   const ui = blogUI[lang] ?? blogUI.en
   const raw = slug ? getPost(slug) : undefined
   const post = raw ? localizePost(raw, lang) : undefined
+  const credit = post ? photoCredits[post.image] : undefined
+  const photoLabel = { en: 'Photo', ms: 'Foto', id: 'Foto', th: 'ภาพถ่าย', vi: 'Ảnh', zh: '摄影' }[lang]
+  const photoChanges = { en: 'Resized; cropped to fit', ms: 'Dikecilkan; dipotong mengikut paparan', id: 'Diubah ukurannya; dipotong sesuai tampilan', th: 'ปรับขนาดและครอบตัดให้พอดี', vi: 'Đã đổi kích thước và cắt cho vừa', zh: '已缩放，并按版面裁切显示' }[lang]
 
   useEffect(() => {
     if (post) document.title = `${post.title} — SnapCalo Blog`
@@ -110,7 +114,14 @@ export default function BlogPost() {
           </p>
         </div>
 
-        <img src={post.image} alt={post.title} className="w-full rounded-3xl border border-white/10 mb-10 object-cover max-h-96" />
+        <figure className="mb-10">
+          <img src={post.image} alt={post.title} className="w-full rounded-3xl border border-white/10 object-cover max-h-96" />
+          {credit && <figcaption className="mt-3 text-sm text-stone-400 leading-relaxed">
+            {photoLabel}: <a href={credit.source} className="underline underline-offset-4">{credit.author}</a>
+            {' · '}<a href={credit.licenseUrl} className="underline underline-offset-4">{credit.license}</a>
+            {' · '}{photoChanges}
+          </figcaption>}
+        </figure>
 
         <article>
           {post.blocks.map((block, i) => <BlockView key={i} block={block} />)}

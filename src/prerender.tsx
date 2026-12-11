@@ -18,5 +18,6 @@ export function renderPage(pathname: string) {
     body: renderToString(<StaticRouter location={pathname}><App /></StaticRouter>),
     title: post ? `${post.title} — SnapCalo Blog` : titles[pathname],
     description: post?.excerpt,
+    image: post?.image,
   }
 }

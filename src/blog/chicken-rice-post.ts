@@ -103,7 +103,7 @@ export const chickenRicePost: Post = {
   "readMinutes": 4,
   "tag": "Food Guide",
   "emoji": "🍗",
-  "image": "/blog/chicken-rice.svg"
+  "image": "/blog/photo-chicken-rice.jpg"
 }
 
 export const chickenRiceZh: PostTranslation = {

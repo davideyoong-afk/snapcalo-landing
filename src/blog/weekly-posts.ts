@@ -119,7 +119,7 @@ export const weeklyPosts: Post[] = [
     "readMinutes": 4,
     "tag": "Food Guide",
     "emoji": "🥢",
-    "image": "/blog/shared-dinner.svg"
+    "image": "/blog/photo-shared-dinner.jpg"
   },
   {
     "slug": "how-to-read-protein-food-labels",
@@ -211,7 +211,7 @@ export const weeklyPosts: Post[] = [
     "readMinutes": 4,
     "tag": "Nutrition Basics",
     "emoji": "🥛",
-    "image": "/blog/protein-label.svg"
+    "image": "/blog/photo-protein-label.jpg"
   },
   {
     "slug": "nasi-campur-chap-fan-calorie-logging",
@@ -321,6 +321,6 @@ export const weeklyPosts: Post[] = [
     "readMinutes": 4,
     "tag": "Food Guide",
     "emoji": "🍚",
-    "image": "/blog/mixed-rice.svg"
+    "image": "/blog/photo-mixed-rice.jpg"
   }
 ]

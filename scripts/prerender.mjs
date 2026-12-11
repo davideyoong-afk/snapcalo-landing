@@ -21,6 +21,11 @@ for (const url of urls) {
   if (!page.title || !/<h[1-3]\b/.test(page.body)) throw new Error(`Missing rendered content: ${url.pathname}`)
   let html = template.replace('<div id="root"></div>', `<div id="root">${page.body}</div>`)
   html = html.replace(/<title>.*?<\/title>/, `<title>${escape(page.title)}</title>`)
+  if (page.image) {
+    const image = escape(new URL(page.image, url.origin).href)
+    html = html.replace(/<meta\s+(?:property|name)="(?:og:image|twitter:image)"[^>]*>/g, '')
+    html = html.replace('</head>', `<meta property="og:image" content="${image}" /><meta name="twitter:image" content="${image}" /></head>`)
+  }
   const metadata = `<link rel="canonical" href="${escape(url.href)}" />` +
     (page.description ? `<meta name="description" content="${escape(page.description)}" />` : '')
   html = html.replace('</head>', `${metadata}</head>`)
