@@ -1,3 +1,5 @@
+import { useLocation } from 'react-router'
+import { blogLanguage } from '../blog/paths'
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import type { Language } from './translations'
 import { translations } from './translations'
@@ -38,7 +40,9 @@ function initialLang(): Language {
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Language>(initialLang)
+  const [preferred, setLangState] = useState<Language>(initialLang)
+  const { pathname } = useLocation()
+  const lang = blogLanguage(pathname) ?? preferred
   const t = translations[lang]
 
   /** 手动切换后记住选择,下次直接用这个 */

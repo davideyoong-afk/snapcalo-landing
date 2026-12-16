@@ -1,7 +1,9 @@
+import { blogPath } from '../blog/paths'
+import { languages } from '../i18n/translations'
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, Clock, Camera } from 'lucide-react'
-import { getPost, type Block } from '../blog/posts'
+import { getPost, posts, type Block } from '../blog/posts'
 import { localizePost, blogUI } from '../blog/i18n'
 import { useI18n } from '../i18n/I18nContext'
 import { photoCredits } from '../blog/photo-credits'
@@ -64,6 +66,17 @@ function BlockView({ block }: { block: Block }) {
   return <p className="text-stone-300 leading-relaxed mb-6">{renderText(block.text)}</p>
 }
 
+const topics = [
+  ['white-rice-calories-per-bowl','chicken-rice-calories-portion-guide','nasi-campur-chap-fan-calorie-logging','nasi-lemak-calories','suku-suku-separuh-guide'],
+  ['chicken-satay-calories-peanut-sauce','track-shared-meals-zi-char','how-to-read-protein-food-labels','sea-food-calories-ranked'],
+  ['char-kway-teow-calories-half-plate','track-shared-meals-zi-char','lose-weight-without-giving-up-hawker-food','kopitiam-drinks-calories'],
+  ['how-to-log-takeaway-leftovers','nasi-campur-chap-fan-calorie-logging','how-ai-calorie-tracking-works','daily-calories-to-lose-weight','viral-tiktok-food-calories']
+]
+function related(slug: string) {
+  const group = topics.find(g => g.includes(slug)) ?? []
+  return posts.filter(p => p.slug !== slug && group.includes(p.slug)).slice(0,2)
+}
+
 export default function BlogPost() {
   const { slug } = useParams()
   const { lang } = useI18n()
@@ -75,16 +88,15 @@ export default function BlogPost() {
   const photoChanges = { en: 'Resized; cropped to fit', ms: 'Dikecilkan; dipotong mengikut paparan', id: 'Diubah ukurannya; dipotong sesuai tampilan', th: 'ปรับขนาดและครอบตัดให้พอดี', vi: 'Đã đổi kích thước và cắt cho vừa', zh: '已缩放，并按版面裁切显示' }[lang]
 
   useEffect(() => {
-    if (post) document.title = `${post.title} — SnapCalo Blog`
     window.scrollTo(0, 0)
-  }, [post])
+  }, [slug])
 
   if (!post) {
     return (
       <div className="min-h-screen bg-[#04090c] text-stone-200 bg-grid flex items-center justify-center">
         <div className="text-center">
           <p className="text-stone-400 mb-4">{ui.notFound}</p>
-          <Link to="/blog" className="text-emerald-400 hover:underline">← {ui.allArticles}</Link>
+          <Link reloadDocument to={blogPath(lang)} className="text-emerald-400 hover:underline">← {ui.allArticles}</Link>
         </div>
       </div>
     )
@@ -94,16 +106,20 @@ export default function BlogPost() {
     <div className="min-h-screen bg-[#04090c] text-stone-200 bg-grid">
       <header className="border-b border-white/5">
         <div className="max-w-3xl mx-auto px-4 py-5 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
+          <Link reloadDocument to={'/?lang='+lang} className="flex items-center gap-3">
             <img src="/logo-dark.png?v=4" alt="SnapCalo" className="h-11 w-auto" />
           </Link>
-          <Link to="/blog" className="flex items-center gap-2 text-sm text-stone-400 hover:text-emerald-400 transition">
+          <Link reloadDocument to={blogPath(lang)} className="flex items-center gap-2 text-sm text-stone-400 hover:text-emerald-400 transition">
             <ArrowLeft className="w-4 h-4" /> {ui.allArticles}
           </Link>
         </div>
       </header>
 
       <main className="max-w-3xl mx-auto px-4 py-14">
+        <nav className="flex flex-wrap gap-4 text-sm text-emerald-300 mb-8">
+          {languages.map(l => <a key={l.code} hrefLang={l.code} lang={l.code} aria-current={lang === l.code ? 'page' : undefined}
+            className={lang === l.code ? 'underline underline-offset-4 text-white' : 'hover:underline'} href={blogPath(l.code, slug)}>{l.label}</a>)}
+        </nav>
         <div className="mb-10">
           <span className="text-xs font-semibold text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 rounded-full px-3 py-1">{post.tag}</span>
           <h1 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mt-5 mb-4 leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
@@ -126,6 +142,10 @@ export default function BlogPost() {
         <article>
           {post.blocks.map((block, i) => <BlockView key={i} block={block} />)}
         </article>
+        <aside className="border-t border-white/10 pt-6 mt-8">
+          <h2 className="text-xl font-bold mb-4">{{en:'Related guides',zh:'延伸阅读',ms:'Panduan berkaitan',id:'Panduan terkait',vi:'Bài liên quan',th:'บทความที่เกี่ยวข้อง'}[lang]}</h2>
+          {related(post.slug).map(p => <a key={p.slug} className="block text-emerald-300 mb-3 hover:underline" href={blogPath(lang,p.slug)}>{localizePost(p,lang).title}</a>)}
+        </aside>
 
         <div className="glass-card rounded-3xl p-8 mt-12 text-center border border-emerald-400/20">
           <Camera className="w-8 h-8 text-emerald-400 mx-auto mb-4" />

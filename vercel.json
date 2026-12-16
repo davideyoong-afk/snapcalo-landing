@@ -1,6 +1,62 @@
 {
   "rewrites": [
     {
+      "source": "/blog/white-rice-calories-per-bowl",
+      "destination": "/prerender/blog/white-rice-calories-per-bowl.html"
+    },
+    {
+      "source": "/blog/chicken-satay-calories-peanut-sauce",
+      "destination": "/prerender/blog/chicken-satay-calories-peanut-sauce.html"
+    },
+    {
+      "source": "/blog/char-kway-teow-calories-half-plate",
+      "destination": "/prerender/blog/char-kway-teow-calories-half-plate.html"
+    },
+    {
+      "source": "/blog/how-to-log-takeaway-leftovers",
+      "destination": "/prerender/blog/how-to-log-takeaway-leftovers.html"
+    },
+    {
+      "source": "/zh/blog",
+      "destination": "/prerender/zh/blog.html"
+    },
+    {
+      "source": "/zh/blog/:slug",
+      "destination": "/prerender/zh/blog/:slug.html"
+    },
+    {
+      "source": "/ms/blog",
+      "destination": "/prerender/ms/blog.html"
+    },
+    {
+      "source": "/ms/blog/:slug",
+      "destination": "/prerender/ms/blog/:slug.html"
+    },
+    {
+      "source": "/id/blog",
+      "destination": "/prerender/id/blog.html"
+    },
+    {
+      "source": "/id/blog/:slug",
+      "destination": "/prerender/id/blog/:slug.html"
+    },
+    {
+      "source": "/vi/blog",
+      "destination": "/prerender/vi/blog.html"
+    },
+    {
+      "source": "/vi/blog/:slug",
+      "destination": "/prerender/vi/blog/:slug.html"
+    },
+    {
+      "source": "/th/blog",
+      "destination": "/prerender/th/blog.html"
+    },
+    {
+      "source": "/th/blog/:slug",
+      "destination": "/prerender/th/blog/:slug.html"
+    },
+    {
       "source": "/blog/chicken-rice-calories-portion-guide",
       "destination": "/prerender/blog/chicken-rice-calories-portion-guide.html"
     },

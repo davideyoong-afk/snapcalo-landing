@@ -1,3 +1,4 @@
+import { blogPath } from '../blog/paths'
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { ArrowLeft, ArrowRight, Clock, Languages } from 'lucide-react'
@@ -10,7 +11,6 @@ export default function Blog() {
   const { lang, setLang } = useI18n()
   const ui = blogUI[lang] ?? blogUI.en
   useEffect(() => {
-    document.title = 'Blog — SnapCalo | Southeast Asian Food & Calorie Guides'
     window.scrollTo(0, 0)
   }, [])
 
@@ -18,7 +18,7 @@ export default function Blog() {
     <div className="min-h-screen bg-[#04090c] text-stone-200 bg-grid">
       <header className="border-b border-white/5">
         <div className="max-w-5xl mx-auto px-4 py-5 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
+          <Link reloadDocument to={'/?lang='+lang} className="flex items-center gap-3">
             <img src="/logo-dark.png?v=4" alt="SnapCalo" className="h-11 w-auto" />
           </Link>
           <div className="flex items-center gap-3">
@@ -31,7 +31,7 @@ export default function Blog() {
                 {languages.map((l) => (
                   <button
                     key={l.code}
-                    onClick={() => setLang(l.code)}
+                    onClick={() => { setLang(l.code); window.location.assign(blogPath(l.code)) }}
                     className={`w-full text-left px-4 py-2 text-sm flex items-center gap-2 hover:bg-white/5 transition ${lang === l.code ? 'text-emerald-300 font-medium bg-emerald-400/10' : 'text-stone-300'}`}
                   >
                     <span>{l.flag}</span> {l.label}
@@ -39,7 +39,7 @@ export default function Blog() {
                 ))}
               </div>
             </div>
-            <Link to="/" className="flex items-center gap-2 text-sm text-stone-400 hover:text-emerald-400 transition">
+            <Link reloadDocument to={'/?lang='+lang} className="flex items-center gap-2 text-sm text-stone-400 hover:text-emerald-400 transition">
               <ArrowLeft className="w-4 h-4" /> {ui.backHome}
             </Link>
           </div>
@@ -63,7 +63,7 @@ export default function Blog() {
             return (
               <Link
                 key={post.slug}
-                to={`/blog/${post.slug}`}
+                reloadDocument to={blogPath(lang, post.slug)}
                 className="glass-card rounded-3xl overflow-hidden flex flex-col hover:border-emerald-400/30 hover:shadow-[0_0_40px_-12px_rgba(52,211,153,0.2)] hover:-translate-y-1 transition-all duration-300 group"
               >
                 <div className="relative h-44 -mx-0 overflow-hidden">

@@ -1,3 +1,4 @@
+import { blogLanguages, blogPath } from './blog/paths'
 import { Routes, Route } from 'react-router'
 import CanonicalLink from './components/CanonicalLink'
 import Home from './pages/Home'
@@ -21,8 +22,8 @@ export default function App() {
         <Route path="/screens" element={<Screens />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/delete-account" element={<DeleteAccount />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:slug" element={<BlogPost />} />
+        {blogLanguages.map(l => <Route key={l} path={blogPath(l)} element={<Blog />} />)}
+        {blogLanguages.map(l => <Route key={l+'-post'} path={blogPath(l, ':slug')} element={<BlogPost />} />)}
         <Route path="/faq" element={<Faq />} />
         <Route path="/partners" element={<Partners />} />
       </Routes>

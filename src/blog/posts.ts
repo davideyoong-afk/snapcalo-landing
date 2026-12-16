@@ -1,3 +1,4 @@
+import { portionGuides } from './portion-guides'
 import { weeklyPosts } from './weekly-posts'
 export type Block =
   | { type: 'p'; text: string }
@@ -19,6 +20,7 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  ...portionGuides('en'),
   ...weeklyPosts,
   {
     slug: 'kopitiam-drinks-calories',

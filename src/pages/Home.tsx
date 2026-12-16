@@ -1,3 +1,4 @@
+import { blogPath } from '../blog/paths'
 import { useState, useEffect, useRef } from 'react'
 import '../App.css'
 import {
@@ -74,7 +75,7 @@ function Navbar() {
 
         <div className="hidden md:flex items-center gap-5">
           <a href="#features" className="nav-link text-sm font-medium text-stone-400 hover:text-white transition">{t.nav.features}</a>
-          <a href={`/blog?lang=${lang}`} className="nav-link text-sm font-medium text-stone-400 hover:text-white transition">{t.nav.blog}</a>
+          <a href={blogPath(lang)} className="nav-link text-sm font-medium text-stone-400 hover:text-white transition">{t.nav.blog}</a>
           <a href={`/partners?lang=${lang}`} className="nav-link text-sm font-medium text-stone-400 hover:text-white transition">{partnerLabels[lang]}</a>
 
           <div className="relative" ref={langRef}>
@@ -119,7 +120,7 @@ function Navbar() {
       {menuOpen && (
         <div className="md:hidden bg-[#04090c] border-t border-white/[0.06] px-4 py-4 space-y-3">
           <a href="#features" onClick={() => setMenuOpen(false)} className="block text-stone-300">{t.nav.features}</a>
-          <a href={`/blog?lang=${lang}`} onClick={() => setMenuOpen(false)} className="block text-stone-300">{t.nav.blog}</a>
+          <a href={blogPath(lang)} onClick={() => setMenuOpen(false)} className="block text-stone-300">{t.nav.blog}</a>
           <a href={`/partners?lang=${lang}`} onClick={() => setMenuOpen(false)} className="block text-stone-300">{partnerLabels[lang]}</a>
           <div className="pt-2 border-t border-white/[0.06]">
             <p className="text-xs text-stone-500 mb-2">Language / Bahasa</p>
@@ -783,7 +784,7 @@ function Footer() {
             <h4 className="font-semibold text-white mb-4">{t.footer.company}</h4>
             <ul className="space-y-2 text-sm">
               <li><a href="#" className="hover:text-emerald-400 transition">About</a></li>
-              <li><a href="/blog" className="hover:text-emerald-400 transition">Blog</a></li>
+              <li><a href={blogPath(lang)} className="hover:text-emerald-400 transition">Blog</a></li>
               <li><a href="/faq" className="hover:text-emerald-400 transition">FAQ</a></li>
               <li><a href={`/partners?lang=${lang}`} className="hover:text-emerald-400 transition">{partnerLabels[lang]}</a></li>
               <li><a href="https://www.tiktok.com/@snapcalo.me" target="_blank" rel="noreferrer" className="hover:text-emerald-400 transition">TikTok @snapcalo.me</a></li>
