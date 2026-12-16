@@ -1,9 +1,10 @@
+import { foodCopy } from '../i18n/foodCopy'
 import { blogPath } from '../blog/paths'
 import { languages } from '../i18n/translations'
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, Clock, Camera } from 'lucide-react'
-import { getPost, posts, type Block } from '../blog/posts'
+import { getPost, type Block } from '../blog/posts'
 import { localizePost, blogUI } from '../blog/i18n'
 import { useI18n } from '../i18n/I18nContext'
 import { photoCredits } from '../blog/photo-credits'
@@ -67,14 +68,14 @@ function BlockView({ block }: { block: Block }) {
 }
 
 const topics = [
-  ['white-rice-calories-per-bowl','chicken-rice-calories-portion-guide','nasi-campur-chap-fan-calorie-logging','nasi-lemak-calories','suku-suku-separuh-guide'],
+  ['nasi-lemak-calories','white-rice-calories-per-bowl','chicken-rice-calories-portion-guide','nasi-campur-chap-fan-calorie-logging','suku-suku-separuh-guide'],
   ['chicken-satay-calories-peanut-sauce','track-shared-meals-zi-char','how-to-read-protein-food-labels','sea-food-calories-ranked'],
   ['char-kway-teow-calories-half-plate','track-shared-meals-zi-char','lose-weight-without-giving-up-hawker-food','kopitiam-drinks-calories'],
   ['how-to-log-takeaway-leftovers','nasi-campur-chap-fan-calorie-logging','how-ai-calorie-tracking-works','daily-calories-to-lose-weight','viral-tiktok-food-calories']
 ]
 function related(slug: string) {
   const group = topics.find(g => g.includes(slug)) ?? []
-  return posts.filter(p => p.slug !== slug && group.includes(p.slug)).slice(0,2)
+  return group.filter(id => id !== slug).map(getPost).filter(p => p !== undefined).slice(0,2)
 }
 
 export default function BlogPost() {
@@ -126,7 +127,7 @@ export default function BlogPost() {
             {post.title}
           </h1>
           <p className="flex items-center gap-1.5 text-xs text-stone-500">
-            <Clock className="w-3.5 h-3.5" /> {post.readMinutes} {ui.minRead} · {post.date}
+            <Clock className="w-3.5 h-3.5" /> {post.readMinutes} {ui.minRead} · {post.modified ? foodCopy[lang].updated + ' ' + post.modified : post.date}
           </p>
         </div>
 
@@ -145,6 +146,7 @@ export default function BlogPost() {
         <aside className="border-t border-white/10 pt-6 mt-8">
           <h2 className="text-xl font-bold mb-4">{{en:'Related guides',zh:'延伸阅读',ms:'Panduan berkaitan',id:'Panduan terkait',vi:'Bài liên quan',th:'บทความที่เกี่ยวข้อง'}[lang]}</h2>
           {related(post.slug).map(p => <a key={p.slug} className="block text-emerald-300 mb-3 hover:underline" href={blogPath(lang,p.slug)}>{localizePost(p,lang).title}</a>)}
+          <a href={'/?lang='+lang+'#foods'} className="block text-emerald-300 hover:underline">{foodCopy[lang].lookup}</a>
         </aside>
 
         <div className="glass-card rounded-3xl p-8 mt-12 text-center border border-emerald-400/20">

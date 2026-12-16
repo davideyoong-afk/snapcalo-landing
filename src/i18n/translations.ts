@@ -6,7 +6,6 @@ export interface SiteTranslations {
   features: { title: string; subtitle: string; items: { title: string; desc: string }[] }
   howItWorks: { title: string; subtitle: string; steps: { num: string; title: string; desc: string }[] }
   accuracy: { title: string; subtitle: string; items: { title: string; desc: string }[]; note: string }
-  foods: { title: string; subtitle: string }
   testimonials: { title: string; items: { quote: string; name: string; location: string }[] }
   faq: { title: string; items: { q: string; a: string }[] }
   download: { title: string; subtitle: string; scan: string; scanApple: string; apk: string; apkSub: string; webDemo: string; webDemoSub: string; appStore: string; googlePlay: string; getItOn: string; tag1: string; tag2: string; tag3: string; whatsNew: string }
@@ -137,10 +136,6 @@ export const translations: Record<Language, SiteTranslations> = {
         }
       ],
       "note": "Based on our testing, SnapCalo achieves ~95% accuracy for common Southeast Asian dishes. You can always adjust portion sizes manually."
-    },
-    "foods": {
-      "title": "Know Your Local Favorites",
-      "subtitle": "SnapCalo recognizes thousands of Southeast Asian dishes. Here are just a few."
     },
     "testimonials": {
       "title": "Loved by Food KOLs Across Southeast Asia",
@@ -407,10 +402,6 @@ export const translations: Record<Language, SiteTranslations> = {
       ],
       "note": "Berdasarkan ujian kami, SnapCalo mencapai ketepatan ~95% untuk hidangan Asia Tenggara biasa. Anda sentiasa boleh laraskan saiz hidangan secara manual."
     },
-    "foods": {
-      "title": "Ketahui Kegemaran Tempatan Anda",
-      "subtitle": "SnapCalo mengenal pasti beribu-ribu hidangan Asia Tenggara. Berikut adalah beberapa contoh."
-    },
     "testimonials": {
       "title": "Digemari KOL Makanan Asia Tenggara",
       "items": [
@@ -675,10 +666,6 @@ export const translations: Record<Language, SiteTranslations> = {
         }
       ],
       "note": "Berdasarkan pengujian kami, SnapCalo mencapai akurasi ~95% untuk hidangan Asia Tenggara umum. Kamu selalu bisa menyesuaikan ukuran porsi secara manual."
-    },
-    "foods": {
-      "title": "Ketahui Favorit Lokalmu",
-      "subtitle": "SnapCalo mengenali ribuan hidangan Asia Tenggara. Berikut beberapa contohnya."
     },
     "testimonials": {
       "title": "Dicintai KOL Kuliner Asia Tenggara",
@@ -945,10 +932,6 @@ export const translations: Record<Language, SiteTranslations> = {
       ],
       "note": "Dựa trên thử nghiệm của chúng tôi, SnapCalo đạt độ chính xác ~95% cho các món ăn Đông Nam Á phổ biến. Bạn luôn có thể điều chỉnh khẩu phần thủ công."
     },
-    "foods": {
-      "title": "Khám phá món ăn địa phương",
-      "subtitle": "SnapCalo nhận diện hàng nghìn món ăn Đông Nam Á. Dưới đây là một vài ví dụ."
-    },
     "testimonials": {
       "title": "Được các KOL ẩm thực Đông Nam Á yêu thích",
       "items": [
@@ -1214,10 +1197,6 @@ export const translations: Record<Language, SiteTranslations> = {
       ],
       "note": "จากการทดสอบของเรา SnapCalo มีความแม่นยำ ~95% สำหรับอาหารเอเชียตะวันออกเฉียงใต้ทั่วไป คุณสามารถปรับปริมาณอาหารเองได้เสมอ"
     },
-    "foods": {
-      "title": "รู้จักเมนูโปรดในท้องถิ่น",
-      "subtitle": "SnapCalo จดจำอาหารเอเชียตะวันออกเฉียงใต้นับพันรายการ นี่คือตัวอย่างบางส่วน"
-    },
     "testimonials": {
       "title": "เหล่า KOL สายกินทั่วเอเชียตะวันออกเฉียงใต้ชื่นชอบ",
       "items": [
@@ -1482,10 +1461,6 @@ export const translations: Record<Language, SiteTranslations> = {
         }
       ],
       "note": "根据我们的测试，SnapCalo 对常见东南亚菜品的准确度约为 95%。你也可以随时手动调整份量。"
-    },
-    "foods": {
-      "title": "认识本地美食",
-      "subtitle": "SnapCalo 识别数千道东南亚菜品。以下只是其中一部分。"
     },
     "testimonials": {
       "title": "深受东南亚出名的美食KOL喜爱",

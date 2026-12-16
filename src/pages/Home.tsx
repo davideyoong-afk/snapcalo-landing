@@ -1,3 +1,4 @@
+import FoodGuide from '../components/FoodGuide'
 import { blogPath } from '../blog/paths'
 import { useState, useEffect, useRef } from 'react'
 import '../App.css'
@@ -418,47 +419,6 @@ function Accuracy() {
   )
 }
 
-function Foods() {
-  const { t } = useI18n()
-  const { ref, visible } = useScrollReveal()
-  const foods = [
-    { emoji: '🍛', name: 'Nasi Lemak', cal: '590 kcal', country: '🇲🇾 Malaysia', tags: ['Rice', 'Coconut', 'Sambal'] },
-    { emoji: '🍜', name: 'Pho Bo', cal: '450 kcal', country: '🇻🇳 Vietnam', tags: ['Noodles', 'Beef', 'Broth'] },
-    { emoji: '🍝', name: 'Pad Thai', cal: '520 kcal', country: '🇹🇭 Thailand', tags: ['Noodles', 'Peanuts', 'Tofu'] },
-    { emoji: '🥘', name: 'Rendang', cal: '480 kcal', country: '🇮🇩 Indonesia', tags: ['Beef', 'Coconut', 'Spices'] },
-    { emoji: '🍚', name: 'Nasi Goreng', cal: '550 kcal', country: '🇮🇩 Indonesia', tags: ['Rice', 'Egg', 'Shrimp'] },
-    { emoji: '🍲', name: 'Tom Yum', cal: '180 kcal', country: '🇹🇭 Thailand', tags: ['Soup', 'Shrimp', 'Lemongrass'] },
-  ]
-
-  return (
-    <section id="foods" className="py-24 bg-white/[0.02] border-y border-white/[0.06]" ref={ref}>
-      <div className="max-w-5xl mx-auto px-4">
-        <div className={`text-center mb-16 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">{t.foods.title}</h2>
-          <p className="text-stone-400 max-w-xl mx-auto">{t.foods.subtitle}</p>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {foods.map((food, i) => (
-            <div key={i} className={`group p-5 rounded-3xl glass-card hover:border-emerald-400/30 hover:bg-white/[0.05] hover:shadow-[0_0_40px_-12px_rgba(52,211,153,0.2)] hover:-translate-y-1 transition-all duration-500 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`} style={{ transitionDelay: `${i * 80}ms` }}>
-              <div className="flex items-start justify-between mb-4">
-                <span className="text-4xl">{food.emoji}</span>
-                <span className="text-xs font-bold text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 px-2 py-1 rounded-full">{food.cal}</span>
-              </div>
-              <h3 className="font-bold text-white mb-1">{food.name}</h3>
-              <p className="text-sm text-stone-500 mb-3">{food.country}</p>
-              <div className="flex flex-wrap gap-1.5">
-                {food.tags.map((tag, j) => (
-                  <span key={j} className="text-[11px] text-stone-400 bg-white/5 border border-white/[0.06] px-2 py-0.5 rounded-md">{tag}</span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function Testimonials() {
   const { ref, visible } = useScrollReveal()
   const { t } = useI18n()
@@ -812,7 +772,9 @@ export default function Home() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search)
     if (!q.has('dl')) {
-      if (window.location.hash === '#download') document.getElementById('download')?.scrollIntoView()
+      if (['#download', '#foods'].includes(window.location.hash)) {
+        document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
+      }
       return
     }
     const store = deviceStoreUrl(navigator.userAgent, navigator.platform, navigator.maxTouchPoints)
@@ -828,7 +790,7 @@ export default function Home() {
       <Features />
       <HowItWorksDetailed />
       <Accuracy />
-      <Foods />
+      <FoodGuide />
       <Testimonials />
       <FAQ />
       <QRDownload />

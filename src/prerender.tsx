@@ -1,5 +1,8 @@
+import Blog from './pages/Blog'
+import BlogPost from './pages/BlogPost'
+import { foodCopy } from './i18n/foodCopy'
 import { blogLanguage, blogLanguages, blogPath } from './blog/paths'
-import { localizePost, blogUI } from './blog/i18n'
+import { localizePost } from './blog/i18n'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import App from './App'
@@ -7,7 +10,6 @@ import { getPost } from './blog/posts'
 
 const titles: Record<string, string> = {
   '/': 'AI Calorie Tracker for Malaysian & Singaporean Food | SnapCalo',
-  '/blog': 'Blog — SnapCalo | Southeast Asian Food & Calorie Guides',
   '/partners': 'Gym & Coach Partnerships — SnapCalo',
   '/faq': 'Frequently Asked Questions — SnapCalo',
   '/engine': 'Food Calorie Calculator — SnapCalo',
@@ -30,12 +32,12 @@ export function renderPage(pathname: string) {
   const post = raw && lang ? localizePost(raw,lang) : undefined
   if (slug && (!post || (lang !== 'en' && post.blocks === raw?.blocks))) throw Error('Missing article '+pathname)
   return {
-    body: renderToString(<StaticRouter location={pathname}><App /></StaticRouter>),
-    title: post ? post.title + ' | SnapCalo' : lang && lang !== 'en' ? blogUI[lang].heading + ' | SnapCalo' : titles[pathname],
-    description: post?.excerpt ?? (lang ? blogUI[lang].sub : descriptions[pathname]),
+    body: renderToString(<StaticRouter location={pathname}><App Blog={Blog} BlogPost={BlogPost} /></StaticRouter>),
+    title: post ? post.title + ' | SnapCalo' : lang ? foodCopy[lang].blogTitle + ' | SnapCalo' : titles[pathname],
+    description: post?.excerpt ?? (lang ? foodCopy[lang].blogIntro : descriptions[pathname]),
     image: post?.image,
     lang: lang ?? 'en',
     alternates: lang ? [...blogLanguages,'x-default' as const].map(code => ({code, path:blogPath(code === 'x-default' ? 'en' : code,slug)})) : [],
-    date: post?.date, headline: post?.title
+    date: post?.date, modified: post?.modified, headline: post?.title
   }
 }

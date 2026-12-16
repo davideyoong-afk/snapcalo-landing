@@ -11,6 +11,7 @@ export interface Post {
   title: string
   excerpt: string
   date: string
+  modified?: string
   readMinutes: number
   tag: string
   emoji: string
@@ -67,41 +68,26 @@ export const posts: Post[] = [
   },
   {
     slug: 'nasi-lemak-calories',
-    title: "Nasi Lemak Calories: What's Really in Malaysia's Favourite Breakfast?",
-    excerpt: 'A plate of nasi lemak can run from 400 to over 800 kcal depending on what goes on it. Here is the component-by-component breakdown — and how to enjoy it without blowing your daily budget.',
+    title: "Nasi lemak calories with and without fried chicken",
+    excerpt: "How many calories are in nasi lemak? Compare a 230 g Malaysian plate, a Singapore packet with egg and an ayam goreng set, then match the closest one to your meal.",
     date: '2026-09-07',
-    readMinutes: 4,
-    tag: 'Food Guide',
+    modified: '2026-12-16',
+    readMinutes: 2,
     emoji: '🍚',
     image: '/blog/photo-nasi-lemak.jpg',
+    tag: 'Serving guide',
     blocks: [
-      { type: 'p', text: "Nasi lemak is Malaysia on a plate: fragrant coconut rice, spicy sambal, crunchy anchovies, peanuts, cucumber and egg. It is also famously hard to count — because nobody assembles it the same way twice. Let's break it down." },
-      { type: 'h2', text: 'Calorie breakdown, component by component' },
-      { type: 'table', head: ['Component', 'Typical serving', 'Calories'], rows: [
-        ['Coconut rice', '1 cup (~150 g)', '~250 kcal'],
-        ['Sambal', '2 tbsp', '~80 kcal'],
-        ['Fried egg', '1 egg', '~90 kcal'],
-        ['Ikan bilis (anchovies)', '1 tbsp', '~35 kcal'],
-        ['Peanuts', '1 tbsp', '~50 kcal'],
-        ['Cucumber slices', '4–5 slices', '~5 kcal'],
-        ['Classic plate subtotal', '', '~510 kcal'],
-        ['+ Fried chicken (ayam goreng)', '1 piece', '+290 kcal'],
-        ['+ Chicken rendang', '1 serving', '+250 kcal'],
-        ['+ Sambal sotong (squid)', '1 serving', '+150 kcal'],
-      ]},
-      { type: 'p', text: 'So a humble basic plate sits around **500 kcal**, but add a piece of ayam goreng and you are suddenly looking at **800 kcal** — nearly half of many people\'s daily target.' },
-      { type: 'h2', text: 'Why the range is so wide' },
-      { type: 'p', text: 'Three things swing the number: the rice portion (a generous scoop can add 100+ kcal), how much oil went into the sambal, and the add-ons. The sambal and coconut rice carry most of the hidden fat, not the toppings you can see.' },
-      { type: 'h2', text: '5 ways to lighten your nasi lemak' },
-      { type: 'list', items: [
-        'Ask for "nasi separuh" (half rice) — most stalls will do it',
-        'Choose boiled egg (telur rebus) over fried',
-        'Go easy on extra sambal — a spoonful is flavour, three is a meal',
-        'Load up on cucumber; ask for extra if they let you',
-        'Share the fried chicken, or save it for your treat day',
-      ]},
-      { type: 'h2', text: 'Track it in seconds' },
-      { type: 'p', text: 'No need to memorise this table. Snap a photo of your actual plate with **SnapCalo**, and the AI estimates the calories and macros for what is really in front of you — then you can adjust the portion with one tap.' },
+      {type: "p",text: "Malaysia’s Ministry of Health lists **400 kcal for one 230 g plate of nasi lemak**. A small packet can still have more calories than a larger plate. The amount of coconut milk in the rice, the sambal recipe and the sides all matter."},
+      {type: "h2",text: "Which serving looks like yours?"},
+      {type: "table",head: ["Published example","Portion","Calories"],rows: [["Malaysian plate (KKM)","230 g","400 kcal"],["Singapore packet with fried egg and anchovies (KKH)","210 g","494 kcal"],["Malaysian set with fried chicken (KKM)","330 + 170 kcal","500 kcal"]]},
+      {type: "h2",text: "How much does ayam goreng add?"},
+      {type: "p",text: "In the KKM meal illustration, the nasi lemak contributes 330 kcal, the chicken 170 kcal and plain water 0 kcal. That makes **500 kcal for the set**. The 400 kcal plate above comes from a separate serving guide. Adding that plate to the set would count the rice twice."},
+      {type: "p",text: "If you split just the chicken evenly with a friend, keep the whole rice portion and add half the chicken. For this example, 330 + 85 gives about **415 kcal**. Halving the entire meal would give 250 kcal and miss the rice you actually finished."},
+      {type: "h2",text: "How to log nasi separuh"},
+      {type: "p",text: "At a mamak stall, ordering half rice often leaves the egg, ikan bilis, peanuts and sambal unchanged. Photograph the open packet before mixing. If you can, record the coconut rice and sides separately. A photo can help estimate portions, but it cannot measure the oil in the sambal."},
+      {type: "p",text: "Before saving your SnapCalo estimate, check what the dish already includes. If you finished all the egg and left some rice, adjust just the rice. Add a teh tarik separately if you had one."},
+      {type: "h2",text: "Sources"},
+      {type: "list",items: ["[KKM · Panduan Penyajian Hidangan Sihat, 2024 (230 g)](https://hq.moh.gov.my/nutrition/wp-content/uploads/2024/10/KKM-Panduan-Penyajian-Hidangan-Sihat-Semasa-Mesyuarat-2024.pdf#page=15)","[SingHealth / KKH · Nasi lemak (210 g)](https://www.healthxchange.sg/food-nutrition/food-tips/best-worst-singapore-hawker-malay-breakfast-foods-nasi-lemak-mee-siam-soto)","[KKM · 500 kcal, banyak mana tu?](https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/500kcal-Banyak-Mana-Tu.pdf)"]},
     ],
   },
   {

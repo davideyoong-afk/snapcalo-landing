@@ -32,7 +32,7 @@ for (const url of urls) {
     .map(([key,value])=>'<meta property="'+key+'" content="'+escape(value)+'" />').join('')
   const schema = page.headline ? {
     '@context':'https://schema.org','@type':'BlogPosting',headline:page.headline,description:page.description,
-    mainEntityOfPage:url.href, inLanguage:page.lang, datePublished:page.date,
+    mainEntityOfPage:url.href, inLanguage:page.lang, datePublished:page.date, dateModified:page.modified,
     image:[new URL(page.image,url.origin).href],author:{'@type':'Organization',name:'SnapCalo',url:url.origin+'/'}
   } : null
   const structured = schema ? '<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>' : ''

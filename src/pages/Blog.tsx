@@ -1,7 +1,8 @@
+import { foodCopy } from '../i18n/foodCopy'
 import { blogPath } from '../blog/paths'
 import { useEffect } from 'react'
 import { Link } from 'react-router'
-import { ArrowLeft, ArrowRight, Clock, Languages } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Clock } from 'lucide-react'
 import { posts } from '../blog/posts'
 import { localizePost, blogUI } from '../blog/i18n'
 import { useI18n } from '../i18n/I18nContext'
@@ -22,23 +23,6 @@ export default function Blog() {
             <img src="/logo-dark.png?v=4" alt="SnapCalo" className="h-11 w-auto" />
           </Link>
           <div className="flex items-center gap-3">
-            <div className="relative group">
-              <button className="flex items-center gap-1.5 text-sm text-stone-400 hover:text-emerald-300 transition px-2 py-1 rounded-lg hover:bg-white/5">
-                <Languages className="w-4 h-4" />
-                <span className="hidden sm:inline">{languages.find(l => l.code === lang)?.flag} {languages.find(l => l.code === lang)?.label}</span>
-              </button>
-              <div className="absolute right-0 top-full mt-1 w-40 bg-[#0a1216] border border-white/10 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 py-1">
-                {languages.map((l) => (
-                  <button
-                    key={l.code}
-                    onClick={() => { setLang(l.code); window.location.assign(blogPath(l.code)) }}
-                    className={`w-full text-left px-4 py-2 text-sm flex items-center gap-2 hover:bg-white/5 transition ${lang === l.code ? 'text-emerald-300 font-medium bg-emerald-400/10' : 'text-stone-300'}`}
-                  >
-                    <span>{l.flag}</span> {l.label}
-                  </button>
-                ))}
-              </div>
-            </div>
             <Link reloadDocument to={'/?lang='+lang} className="flex items-center gap-2 text-sm text-stone-400 hover:text-emerald-400 transition">
               <ArrowLeft className="w-4 h-4" /> {ui.backHome}
             </Link>
@@ -46,15 +30,24 @@ export default function Blog() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-16">
+      <main className="max-w-5xl mx-auto px-4 py-10">
+        <nav className="flex flex-wrap justify-center gap-x-5 gap-y-3 mb-8 text-emerald-300">
+          {languages.map(l => (
+            <a key={l.code} hrefLang={l.code} lang={l.code} href={blogPath(l.code)} onClick={() => setLang(l.code)} aria-current={lang === l.code ? 'page' : undefined}
+              className={lang === l.code ? 'underline underline-offset-4 text-white' : 'hover:underline'}>{l.label}</a>
+          ))}
+        </nav>
         <div className="text-center mb-14">
           <p className="text-emerald-400 text-sm font-semibold tracking-widest uppercase mb-3">SnapCalo Blog</p>
           <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-            {ui.heading}
+            {foodCopy[lang].blogTitle}
           </h1>
           <p className="text-stone-400 max-w-xl mx-auto">
-            {ui.sub}
+            {foodCopy[lang].blogIntro}
           </p>
+          <a href={'/?lang='+lang+'#foods'} className="inline-flex items-center gap-2 mt-4 text-emerald-300 hover:underline">
+            {foodCopy[lang].lookup} <ArrowRight size={16} />
+          </a>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -72,7 +65,7 @@ export default function Blog() {
                 </div>
                 <div className="p-7 flex flex-col flex-1">
                 <h2 className="text-xl font-bold text-white mb-3 leading-snug group-hover:text-emerald-300 transition">{post.title}</h2>
-                <p className="text-sm text-stone-400 leading-relaxed mb-5 flex-1">{post.excerpt}</p>
+                <p className="text-base text-stone-300 leading-relaxed mb-5 flex-1">{post.excerpt}</p>
                 <div className="flex items-center justify-between text-xs text-stone-500">
                   <span className="flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" /> {post.readMinutes} {ui.minRead} · {post.date}

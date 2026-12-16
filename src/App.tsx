@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react'
 import { blogLanguages, blogPath } from './blog/paths'
 import { Routes, Route } from 'react-router'
 import CanonicalLink from './components/CanonicalLink'
@@ -8,11 +9,12 @@ import Privacy from './pages/Privacy'
 import DeleteAccount from './pages/DeleteAccount'
 import Faq from './pages/Faq'
 import Partners from './pages/Partners'
-import Blog from './pages/Blog'
-import BlogPost from './pages/BlogPost'
 import { I18nProvider } from './i18n/I18nContext'
 
-export default function App() {
+export default function App({ Blog, BlogPost }: {
+  Blog: ComponentType
+  BlogPost: ComponentType
+}) {
   return (
     <I18nProvider>
       <CanonicalLink />
