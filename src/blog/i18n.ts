@@ -1,3 +1,4 @@
+import { breakfastPosts } from './breakfast-posts'
 import { portionGuides } from './portion-guides'
 import type { Post } from './posts'
 import type { PostTranslation } from './posts-ms'
@@ -11,7 +12,7 @@ import type { Language } from '../i18n/translations'
 const all: Partial<Record<Language, Record<string, PostTranslation>>> = { ms, id, th, vi, zh }
 
 for (const lang of Object.keys(all) as Language[]) {
-  for (const post of portionGuides(lang)) all[lang]![post.slug] = post
+  for (const post of [...breakfastPosts(lang), ...portionGuides(lang)]) all[lang]![post.slug] = post
 }
 
 /** 按语言取文章:有翻译用翻译,没有回落英文 */

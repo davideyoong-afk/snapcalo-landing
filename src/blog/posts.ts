@@ -1,3 +1,4 @@
+import { breakfastPosts } from './breakfast-posts'
 import { portionGuides } from './portion-guides'
 import { weeklyPosts } from './weekly-posts'
 export type Block =
@@ -21,6 +22,7 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  ...breakfastPosts('en'),
   ...portionGuides('en'),
   ...weeklyPosts,
   {

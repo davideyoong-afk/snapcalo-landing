@@ -118,5 +118,25 @@
     "changes": "Resized and JPEG-compressed for the web; displayed crops vary by screen.",
     "verified": "2026-12-11",
     "kind": "photograph"
+  },
+  "/blog/photo-roti-canai.jpg": {
+    "author": "ZhengZhou",
+    "source": "https://commons.wikimedia.org/wiki/File%3AMalaysian_Roti_Canai.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Malaysian_Roti_Canai.jpg",
+    "changes": "Resized to 1400 px wide and compressed as JPEG. Responsive crops. Adapted photo under CC BY-SA 4.0.",
+    "verified": "2026-12-17",
+    "kind": "photograph"
+  },
+  "/blog/photo-kaya-toast.jpg": {
+    "author": "Bahnfrend",
+    "source": "https://commons.wikimedia.org/wiki/File%3AKaya_toast_with_butter_set%2C_Ya_Kun_Kaya_Toast%2C_KLIA1%2C_2025_%2801%29.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Kaya_toast_with_butter_set%2C_Ya_Kun_Kaya_Toast%2C_KLIA1%2C_2025_%2801%29.jpg",
+    "changes": "Resized to 1400 px wide and compressed as JPEG. Responsive crops. Adapted photo under CC BY-SA 4.0.",
+    "verified": "2026-12-17",
+    "kind": "photograph"
   }
 }

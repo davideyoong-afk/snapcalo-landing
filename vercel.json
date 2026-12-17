@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/blog/kaya-toast-calories-with-butter",
+      "destination": "/prerender/blog/kaya-toast-calories-with-butter.html"
+    },
+    {
+      "source": "/blog/roti-canai-prata-calories-curry",
+      "destination": "/prerender/blog/roti-canai-prata-calories-curry.html"
+    },
+    {
       "source": "/blog/white-rice-calories-per-bowl",
       "destination": "/prerender/blog/white-rice-calories-per-bowl.html"
     },
